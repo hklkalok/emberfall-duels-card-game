@@ -10,7 +10,7 @@ growing energy to summon spirits from four suits (Ember, Tide, Moon, Bloom),
 wake them next turn — Swift spirits strike at once — fight through Guards,
 and land Heal Bloom or Starfall at the moment that turns the table. The
 Keeper plays its dearest cards, clears your Guards, takes favourable trades
-and goes for your face when the way is open.
+goes for your face when the way is open, and takes lethal the moment it sees it.
 
 Features:
 

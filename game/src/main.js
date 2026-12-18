@@ -381,10 +381,12 @@ async function keeperTurn() {
   for (const u of [...K.board]) {
     if (G.phase === "over" || !u.ready || u.hp <= 0) continue;
     const guards = P.board.filter((x) => x.guard);
+    const lethal = !guards.length &&
+      K.board.filter((x) => x.ready).reduce((sum, x) => sum + x.atk, 0) >= P.life;
     let target = null;
     if (guards.length) target = guards.sort((a, b) => a.hp - b.hp)[0];
     else {
-      const trade = P.board.filter((x) => x.hp <= u.atk && x.atk >= 3)
+      const trade = lethal ? null : P.board.filter((x) => x.hp <= u.atk && x.atk >= 3)
         .sort((a, b) => b.atk - a.atk)[0];
       if (trade && (u.hp > trade.atk || P.life > 12)) target = trade;
     }
