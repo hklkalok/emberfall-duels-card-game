@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a lantern-spirit card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sky" aria-hidden="true"></div>
+  <div id="embers" aria-hidden="true"></div>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-lanterns" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="title-kicker">A LANTERN-SPIRIT CARD DUEL</p>
+    <h1 id="game-title">EMBERFALL<br><em>DUELS</em></h1>
+    <p class="title-sub">Outwit the Keeper of the Last Lantern.<br>Both duelists start at <b>30 life</b> — bring theirs to zero.</p>
+    <div id="title-fan" aria-hidden="true"></div>
+    <button id="start-btn" class="big-btn" type="button">▶&nbsp; Start the duel</button>
+    <p class="title-keys">Mouse: click a card to play it · click a glowing spirit, then its target<br>
+    Keys: <kbd>1</kbd>–<kbd>7</kbd> play card · <kbd>Tab</kbd> pick attacker · <kbd>←</kbd><kbd>→</kbd> aim · <kbd>Enter</kbd> strike · <kbd>E</kbd> end turn</p>
+  </section>
+
+  <!-- Duel table -->
+  <section id="table-screen" class="screen hidden">
+    <header id="keeper-bar" class="duelist-bar">
+      <div class="portrait keeper-portrait" id="keeper-face" title="The Keeper">🏮</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">THE KEEPER <span class="duelist-tag">of the Last Lantern</span></div>
+        <div class="life-row"><span class="heart">♥</span><span id="keeper-life" class="life-num">30</span>
+          <span class="life-track"><span id="keeper-life-fill" class="life-fill keeper-fill"></span></span>
+          <span id="keeper-deck" class="deck-count">Deck 19</span></div>
+      </div>
+      <div id="keeper-hand" class="hand hand-back" aria-label="Keeper hand"></div>
+      <div id="turn-badge">YOUR TURN</div>
+    </header>
+
+    <div id="keeper-board" class="board-row" aria-label="Keeper spirits"></div>
+
+    <div id="midline">
+      <span id="log-line">The lanterns are lit. Your move.</span>
+      <span id="energy-pips" aria-label="Energy"></span>
+    </div>
+
+    <div id="player-board" class="board-row" aria-label="Your spirits"></div>
+
+    <footer id="player-bar" class="duelist-bar">
+      <div class="portrait player-portrait">🦊</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">YOU <span class="duelist-tag">lantern-bearer</span></div>
+        <div class="life-row"><span class="heart">♥</span><span id="player-life" class="life-num">30</span>
+          <span class="life-track"><span id="player-life-fill" class="life-fill player-fill"></span></span>
+          <span id="player-deck" class="deck-count">Deck 19</span></div>
+      </div>
+      <button id="end-turn-btn" class="big-btn small" type="button">End turn ⏎</button>
+    </footer>
+    <div id="player-hand" class="hand hand-front" aria-label="Your hand"></div>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-art" aria-hidden="true">🏮</div>
+    <h2 id="end-title">VICTORY</h2>
+    <p id="end-sub">The Last Lantern bows to you.</p>
+    <div id="end-stats"></div>
+    <button id="rematch-btn" class="big-btn" type="button">↻&nbsp; Duel again</button>
+    <p class="title-keys">Press <kbd>Space</kbd> for a rematch</p>
+  </section>
+
+  <div id="banner" class="hidden" aria-hidden="true"></div>
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
